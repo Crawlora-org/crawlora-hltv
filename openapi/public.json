@@ -1,0 +1,3101 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "hltv.CoachAchievement": {
+      "properties": {
+        "event": {
+          "$ref": "#/definitions/hltv.EventRef"
+        },
+        "placement": {
+          "type": "string"
+        },
+        "team": {
+          "$ref": "#/definitions/hltv.TeamRef"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.CoachResponse": {
+      "properties": {
+        "achievements": {
+          "items": {
+            "$ref": "#/definitions/hltv.CoachAchievement"
+          },
+          "type": "array"
+        },
+        "age": {
+          "type": "string"
+        },
+        "coached_teams": {
+          "items": {
+            "$ref": "#/definitions/hltv.CoachTeam"
+          },
+          "type": "array"
+        },
+        "country": {
+          "type": "string"
+        },
+        "date_of_birth": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "nickname": {
+          "type": "string"
+        },
+        "prize_money": {
+          "type": "string"
+        },
+        "real_name": {
+          "type": "string"
+        },
+        "recent_results": {
+          "items": {
+            "$ref": "#/definitions/hltv.TeamMatch"
+          },
+          "type": "array"
+        },
+        "role": {
+          "type": "string"
+        },
+        "stats": {
+          "items": {
+            "$ref": "#/definitions/hltv.CoachStat"
+          },
+          "type": "array"
+        },
+        "team": {
+          "$ref": "#/definitions/hltv.TeamRef"
+        },
+        "trophies": {
+          "items": {
+            "$ref": "#/definitions/hltv.EventRef"
+          },
+          "type": "array"
+        },
+        "upcoming_matches": {
+          "items": {
+            "$ref": "#/definitions/hltv.TeamUpcomingMatch"
+          },
+          "type": "array"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.CoachStat": {
+      "properties": {
+        "basis": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.CoachTeam": {
+      "properties": {
+        "current": {
+          "type": "boolean"
+        },
+        "from": {
+          "type": "string"
+        },
+        "team": {
+          "$ref": "#/definitions/hltv.TeamRef"
+        },
+        "to": {
+          "type": "string"
+        },
+        "trophies": {
+          "items": {
+            "$ref": "#/definitions/hltv.EventRef"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.Event": {
+      "properties": {
+        "end_date": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "location": {
+          "type": "string"
+        },
+        "logo_url": {
+          "type": "string"
+        },
+        "month": {
+          "description": "Month, LogoURL, TeamCount and Place are read from the month-grouped small\ncards (the calendar's upcoming list and every archive card): the month\nheading, the event logo, the attending-team count and the \"City, Country\"\ntext next to the flag.",
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "place": {
+          "type": "string"
+        },
+        "prize_pool": {
+          "type": "string"
+        },
+        "start_date": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "team_count": {
+          "type": "integer"
+        },
+        "teams": {
+          "items": {
+            "$ref": "#/definitions/hltv.TeamRef"
+          },
+          "type": "array"
+        },
+        "type": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.EventPlacement": {
+      "properties": {
+        "placement": {
+          "type": "string"
+        },
+        "prize": {
+          "type": "string"
+        },
+        "team": {
+          "$ref": "#/definitions/hltv.TeamRef"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.EventRef": {
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.EventResponse": {
+      "properties": {
+        "end_date": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "location": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "placements": {
+          "items": {
+            "$ref": "#/definitions/hltv.EventPlacement"
+          },
+          "type": "array"
+        },
+        "prize_pool": {
+          "type": "string"
+        },
+        "start_date": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "team_count": {
+          "type": "integer"
+        },
+        "teams": {
+          "items": {
+            "$ref": "#/definitions/hltv.EventTeam"
+          },
+          "type": "array"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.EventTeam": {
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "logo_url": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "vrs_rank": {
+          "type": "string"
+        },
+        "world_rank": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.EventsArchiveResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "events": {
+          "items": {
+            "$ref": "#/definitions/hltv.Event"
+          },
+          "type": "array"
+        },
+        "next_offset": {
+          "type": "integer"
+        },
+        "offset": {
+          "type": "integer"
+        },
+        "per_page": {
+          "type": "integer"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.EventsResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "events": {
+          "items": {
+            "$ref": "#/definitions/hltv.Event"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.LineupPlayer": {
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "nickname": {
+          "type": "string"
+        },
+        "real_name": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.Match": {
+      "properties": {
+        "event": {
+          "$ref": "#/definitions/hltv.EventRef"
+        },
+        "format": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "lan": {
+          "type": "boolean"
+        },
+        "region": {
+          "type": "string"
+        },
+        "stage": {
+          "type": "string"
+        },
+        "stars": {
+          "type": "integer"
+        },
+        "starts_at": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "teams": {
+          "items": {
+            "$ref": "#/definitions/hltv.TeamRef"
+          },
+          "type": "array"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.MatchLineup": {
+      "properties": {
+        "players": {
+          "items": {
+            "$ref": "#/definitions/hltv.LineupPlayer"
+          },
+          "type": "array"
+        },
+        "team": {
+          "$ref": "#/definitions/hltv.TeamRef"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.MatchMap": {
+      "properties": {
+        "halves": {
+          "items": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        },
+        "picked_by": {
+          "type": "integer"
+        },
+        "played": {
+          "type": "boolean"
+        },
+        "score": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "stats_id": {
+          "type": "integer"
+        },
+        "stats_url": {
+          "type": "string"
+        },
+        "winner": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.MatchMapStats": {
+      "properties": {
+        "map_name": {
+          "type": "string"
+        },
+        "rows": {
+          "items": {
+            "$ref": "#/definitions/hltv.MatchStatsRow"
+          },
+          "type": "array"
+        },
+        "stats_id": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.MatchResponse": {
+      "properties": {
+        "date": {
+          "type": "string"
+        },
+        "event": {
+          "$ref": "#/definitions/hltv.EventRef"
+        },
+        "format": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "lan": {
+          "type": "boolean"
+        },
+        "lineups": {
+          "items": {
+            "$ref": "#/definitions/hltv.MatchLineup"
+          },
+          "type": "array"
+        },
+        "map_stats": {
+          "items": {
+            "$ref": "#/definitions/hltv.MatchMapStats"
+          },
+          "type": "array"
+        },
+        "maps": {
+          "items": {
+            "$ref": "#/definitions/hltv.MatchMap"
+          },
+          "type": "array"
+        },
+        "stage": {
+          "type": "string"
+        },
+        "stats": {
+          "items": {
+            "$ref": "#/definitions/hltv.MatchStatsRow"
+          },
+          "type": "array"
+        },
+        "status": {
+          "type": "string"
+        },
+        "teams": {
+          "items": {
+            "$ref": "#/definitions/hltv.MatchTeam"
+          },
+          "type": "array"
+        },
+        "url": {
+          "type": "string"
+        },
+        "veto": {
+          "items": {
+            "$ref": "#/definitions/hltv.VetoEntry"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.MatchStatsRow": {
+      "properties": {
+        "adr": {
+          "type": "number"
+        },
+        "deaths": {
+          "type": "integer"
+        },
+        "kast": {
+          "type": "string"
+        },
+        "kd_diff": {
+          "type": "integer"
+        },
+        "kills": {
+          "type": "integer"
+        },
+        "nickname": {
+          "type": "string"
+        },
+        "player_id": {
+          "type": "integer"
+        },
+        "rating": {
+          "type": "number"
+        },
+        "swing": {
+          "type": "string"
+        },
+        "team": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.MatchTeam": {
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "logo_url": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "score": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.MatchesResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "matches": {
+          "items": {
+            "$ref": "#/definitions/hltv.Match"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.NewsArticleResponse": {
+      "properties": {
+        "authors": {
+          "items": {
+            "$ref": "#/definitions/hltv.NewsAuthor"
+          },
+          "type": "array"
+        },
+        "blocks": {
+          "items": {
+            "$ref": "#/definitions/hltv.NewsBlock"
+          },
+          "type": "array"
+        },
+        "comment_count": {
+          "type": "integer"
+        },
+        "comment_thread_id": {
+          "type": "integer"
+        },
+        "comments": {
+          "items": {
+            "$ref": "#/definitions/hltv.NewsComment"
+          },
+          "type": "array"
+        },
+        "event": {
+          "$ref": "#/definitions/hltv.EventRef"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "match_results": {
+          "items": {
+            "$ref": "#/definitions/hltv.NewsMatchResult"
+          },
+          "type": "array"
+        },
+        "players": {
+          "items": {
+            "$ref": "#/definitions/hltv.PlayerRef"
+          },
+          "type": "array"
+        },
+        "published_at": {
+          "type": "string"
+        },
+        "related_matches": {
+          "items": {
+            "$ref": "#/definitions/hltv.NewsRelatedMatch"
+          },
+          "type": "array"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "teams": {
+          "items": {
+            "$ref": "#/definitions/hltv.TeamRef"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.NewsAuthor": {
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.NewsBlock": {
+      "properties": {
+        "caption": {
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "links": {
+          "items": {
+            "$ref": "#/definitions/hltv.NewsLink"
+          },
+          "type": "array"
+        },
+        "text": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.NewsComment": {
+      "properties": {
+        "author": {
+          "type": "string"
+        },
+        "author_id": {
+          "type": "integer"
+        },
+        "author_url": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "edited": {
+          "type": "boolean"
+        },
+        "fan_of": {
+          "$ref": "#/definitions/hltv.NewsCommentFan"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "number": {
+          "type": "integer"
+        },
+        "parent_id": {
+          "type": "integer"
+        },
+        "posted_at": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "votes": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.NewsCommentFan": {
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.NewsFeedItem": {
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "guid": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "published_at": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.NewsFeedResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "description": {
+          "type": "string"
+        },
+        "feed_url": {
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/hltv.NewsFeedItem"
+          },
+          "type": "array"
+        },
+        "language": {
+          "type": "string"
+        },
+        "link": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "ttl_minutes": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.NewsLink": {
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "text": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.NewsMatchResult": {
+      "properties": {
+        "date": {
+          "type": "string"
+        },
+        "event": {
+          "$ref": "#/definitions/hltv.EventRef"
+        },
+        "format": {
+          "type": "string"
+        },
+        "maps": {
+          "items": {
+            "$ref": "#/definitions/hltv.NewsMatchResultMap"
+          },
+          "type": "array"
+        },
+        "match_id": {
+          "type": "integer"
+        },
+        "stats": {
+          "items": {
+            "$ref": "#/definitions/hltv.NewsStatsTable"
+          },
+          "type": "array"
+        },
+        "teams": {
+          "items": {
+            "$ref": "#/definitions/hltv.NewsMatchResultTeam"
+          },
+          "type": "array"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.NewsMatchResultMap": {
+      "properties": {
+        "map_stats_id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "score": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "stats_url": {
+          "type": "string"
+        },
+        "winner": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.NewsMatchResultTeam": {
+      "properties": {
+        "country": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "logo_url": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "score": {
+          "type": "integer"
+        },
+        "url": {
+          "type": "string"
+        },
+        "won": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.NewsRelatedMatch": {
+      "properties": {
+        "event": {
+          "$ref": "#/definitions/hltv.EventRef"
+        },
+        "match_id": {
+          "type": "integer"
+        },
+        "starts_at": {
+          "type": "string"
+        },
+        "teams": {
+          "items": {
+            "$ref": "#/definitions/hltv.TeamRef"
+          },
+          "type": "array"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.NewsStatsRow": {
+      "properties": {
+        "adr": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "deaths": {
+          "type": "integer"
+        },
+        "kast": {
+          "type": "string"
+        },
+        "kd": {
+          "type": "string"
+        },
+        "kills": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "nickname": {
+          "type": "string"
+        },
+        "player_id": {
+          "type": "integer"
+        },
+        "rating": {
+          "type": "string"
+        },
+        "swing": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.NewsStatsTable": {
+      "properties": {
+        "rating_label": {
+          "type": "string"
+        },
+        "rows": {
+          "items": {
+            "$ref": "#/definitions/hltv.NewsStatsRow"
+          },
+          "type": "array"
+        },
+        "team": {
+          "$ref": "#/definitions/hltv.TeamRef"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.PlayerMatch": {
+      "properties": {
+        "event": {
+          "type": "string"
+        },
+        "match_id": {
+          "type": "integer"
+        },
+        "opponent": {
+          "type": "string"
+        },
+        "result": {
+          "type": "string"
+        },
+        "score": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "starts_at": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.PlayerRef": {
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "nickname": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.PlayerResponse": {
+      "properties": {
+        "age": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "date_of_birth": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "nickname": {
+          "type": "string"
+        },
+        "real_name": {
+          "type": "string"
+        },
+        "recent_matches": {
+          "items": {
+            "$ref": "#/definitions/hltv.PlayerMatch"
+          },
+          "type": "array"
+        },
+        "role_stats": {
+          "items": {
+            "$ref": "#/definitions/hltv.PlayerRoleStat"
+          },
+          "type": "array"
+        },
+        "team": {
+          "$ref": "#/definitions/hltv.TeamRef"
+        },
+        "upcoming_matches": {
+          "items": {
+            "$ref": "#/definitions/hltv.PlayerMatch"
+          },
+          "type": "array"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.PlayerRoleStat": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.RankingEntry": {
+      "properties": {
+        "change": {
+          "type": "string"
+        },
+        "players": {
+          "items": {
+            "$ref": "#/definitions/hltv.RankingPlayer"
+          },
+          "type": "array"
+        },
+        "points": {
+          "type": "integer"
+        },
+        "rank": {
+          "type": "integer"
+        },
+        "team": {
+          "$ref": "#/definitions/hltv.TeamRef"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.RankingPlayer": {
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "nickname": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.RankingsResponse": {
+      "properties": {
+        "countries": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "country": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        },
+        "entries": {
+          "items": {
+            "$ref": "#/definitions/hltv.RankingEntry"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.Result": {
+      "properties": {
+        "date": {
+          "type": "string"
+        },
+        "event": {
+          "$ref": "#/definitions/hltv.EventRef"
+        },
+        "format": {
+          "type": "string"
+        },
+        "match_id": {
+          "type": "integer"
+        },
+        "score": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "stars": {
+          "type": "integer"
+        },
+        "teams": {
+          "items": {
+            "$ref": "#/definitions/hltv.TeamRef"
+          },
+          "type": "array"
+        },
+        "url": {
+          "type": "string"
+        },
+        "winner": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.ResultsResponse": {
+      "properties": {
+        "best_of": {
+          "type": "integer"
+        },
+        "map": {
+          "type": "string"
+        },
+        "maps": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "next_offset": {
+          "type": "integer"
+        },
+        "offset": {
+          "type": "integer"
+        },
+        "opponent": {
+          "type": "integer"
+        },
+        "per_page": {
+          "type": "integer"
+        },
+        "player": {
+          "type": "integer"
+        },
+        "playoff_match_type": {
+          "description": "PlayoffMatchType and ValveRanked echo the applied filters.",
+          "type": "string"
+        },
+        "results": {
+          "items": {
+            "$ref": "#/definitions/hltv.Result"
+          },
+          "type": "array"
+        },
+        "stars": {
+          "type": "integer"
+        },
+        "team": {
+          "type": "integer"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "valve_ranked": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.RosterMember": {
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "nickname": {
+          "type": "string"
+        },
+        "real_name": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.SearchGroup": {
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/definitions/hltv.SearchItem"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.SearchItem": {
+      "properties": {
+        "author": {
+          "type": "string"
+        },
+        "author_url": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "logo_url": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.SearchResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "groups": {
+          "items": {
+            "$ref": "#/definitions/hltv.SearchGroup"
+          },
+          "type": "array"
+        },
+        "query": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.TeamMatch": {
+      "properties": {
+        "date": {
+          "type": "string"
+        },
+        "event": {
+          "$ref": "#/definitions/hltv.EventRef"
+        },
+        "match_id": {
+          "type": "integer"
+        },
+        "score": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "teams": {
+          "items": {
+            "$ref": "#/definitions/hltv.TeamRef"
+          },
+          "type": "array"
+        },
+        "url": {
+          "type": "string"
+        },
+        "winner": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.TeamRanking": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "rank": {
+          "type": "string"
+        },
+        "region": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.TeamRef": {
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "logo_url": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.TeamResponse": {
+      "properties": {
+        "country": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "logo_url": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "rankings": {
+          "items": {
+            "$ref": "#/definitions/hltv.TeamRanking"
+          },
+          "type": "array"
+        },
+        "recent_results": {
+          "items": {
+            "$ref": "#/definitions/hltv.TeamMatch"
+          },
+          "type": "array"
+        },
+        "roster": {
+          "items": {
+            "$ref": "#/definitions/hltv.RosterMember"
+          },
+          "type": "array"
+        },
+        "stats": {
+          "$ref": "#/definitions/hltv.TeamStatsSummary"
+        },
+        "upcoming_matches": {
+          "items": {
+            "$ref": "#/definitions/hltv.TeamUpcomingMatch"
+          },
+          "type": "array"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.TeamStatsSummary": {
+      "properties": {
+        "timespan": {
+          "type": "string"
+        },
+        "win_rate": {
+          "type": "string"
+        },
+        "win_streak": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.TeamUpcomingMatch": {
+      "properties": {
+        "event": {
+          "$ref": "#/definitions/hltv.EventRef"
+        },
+        "match_id": {
+          "type": "integer"
+        },
+        "starts_at": {
+          "type": "string"
+        },
+        "teams": {
+          "items": {
+            "$ref": "#/definitions/hltv.TeamRef"
+          },
+          "type": "array"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.Transfer": {
+      "properties": {
+        "date": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "from": {
+          "$ref": "#/definitions/hltv.TransferTeam"
+        },
+        "player": {
+          "$ref": "#/definitions/hltv.PlayerRef"
+        },
+        "to": {
+          "$ref": "#/definitions/hltv.TransferTeam"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.TransferTeam": {
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "logo_url": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "no_team": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.TransfersResponse": {
+      "properties": {
+        "next_page": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "transfers": {
+          "items": {
+            "$ref": "#/definitions/hltv.Transfer"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.ValveRankingDetailCategory": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "points": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.ValveRankingDetailTable": {
+      "properties": {
+        "headers": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "id": {
+          "type": "string"
+        },
+        "rows": {
+          "items": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.ValveRankingDetailsResponse": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/hltv.ValveRankingDetailCategory"
+          },
+          "type": "array"
+        },
+        "date": {
+          "type": "string"
+        },
+        "lineup": {
+          "items": {
+            "$ref": "#/definitions/hltv.PlayerRef"
+          },
+          "type": "array"
+        },
+        "points": {
+          "type": "integer"
+        },
+        "position": {
+          "type": "integer"
+        },
+        "region": {
+          "type": "string"
+        },
+        "tables": {
+          "items": {
+            "$ref": "#/definitions/hltv.ValveRankingDetailTable"
+          },
+          "type": "array"
+        },
+        "team": {
+          "$ref": "#/definitions/hltv.TeamRef"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.ValveRankingEntry": {
+      "properties": {
+        "players": {
+          "items": {
+            "$ref": "#/definitions/hltv.RankingPlayer"
+          },
+          "type": "array"
+        },
+        "points": {
+          "type": "integer"
+        },
+        "rank": {
+          "type": "integer"
+        },
+        "region": {
+          "type": "string"
+        },
+        "team": {
+          "$ref": "#/definitions/hltv.TeamRef"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.ValveRankingsResponse": {
+      "properties": {
+        "date": {
+          "type": "string"
+        },
+        "entries": {
+          "items": {
+            "$ref": "#/definitions/hltv.ValveRankingEntry"
+          },
+          "type": "array"
+        },
+        "region": {
+          "type": "string"
+        },
+        "regions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.VetoEntry": {
+      "properties": {
+        "action": {
+          "type": "string"
+        },
+        "map": {
+          "type": "string"
+        },
+        "order": {
+          "type": "integer"
+        },
+        "team": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.coachResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/hltv.CoachResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.eventResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/hltv.EventResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.eventsArchiveResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/hltv.EventsArchiveResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.eventsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/hltv.EventsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.matchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/hltv.MatchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.matchesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/hltv.MatchesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.newsArticleResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/hltv.NewsArticleResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.newsFeedResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/hltv.NewsFeedResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.playerResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/hltv.PlayerResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.rankingsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/hltv.RankingsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.resultsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/hltv.ResultsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.searchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/hltv.SearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.teamResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/hltv.TeamResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.transfersResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/hltv.TransfersResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.valveRankingDetailsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/hltv.ValveRankingDetailsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hltv.valveRankingsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/hltv.ValveRankingsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/hltv/coach": {
+      "get": {
+        "description": "Returns one coach's public HLTV profile by numeric `id`: nickname, real name, country, age, date of birth, the page's primary `role`, current team, prize money, coach statistics (map/CT/T win rates and best/worst map, each with the sample it is based on), the teams coached with their periods and trophies, the full trophy list, tournament achievements, and the coach's upcoming matches and latest results. Coach ids share the player id space, so a coach who also played has the same id on both profiles. The trailing `slug` is cosmetic and optional; HLTV resolves the coach by id.",
+        "operationId": "hltv-coach",
+        "parameters": [
+          {
+            "description": "HLTV numeric coach id",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "integer",
+            "x-example": 2154
+          },
+          {
+            "description": "Cosmetic coach slug; HLTV resolves the coach by id",
+            "in": "query",
+            "name": "slug",
+            "type": "string",
+            "x-example": "hally"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/hltv.coachResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Counter-Strike coach profile",
+        "tags": [
+          "hltv"
+        ]
+      }
+    },
+    "/hltv/event": {
+      "get": {
+        "description": "Returns one event's public HLTV overview page by numeric `id`: name, canonical URL, `status` (`finished`, `ongoing`, or `upcoming`), start/end dates in UTC, total prize pool, participating team count, location, and the attending teams with their ids, logos and the HLTV/Valve ranking positions shown at event start. The trailing `slug` is cosmetic and optional; HLTV resolves the event by id. Use hltv-events to discover event ids.",
+        "operationId": "hltv-event",
+        "parameters": [
+          {
+            "description": "HLTV numeric event id",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "integer",
+            "x-example": 8050
+          },
+          {
+            "description": "Cosmetic event slug; HLTV resolves the event by id",
+            "in": "query",
+            "name": "slug",
+            "type": "string",
+            "x-example": "pgl-masters-bucharest-2026"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/hltv.eventResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Counter-Strike event overview",
+        "tags": [
+          "hltv"
+        ]
+      }
+    },
+    "/hltv/events": {
+      "get": {
+        "description": "Returns HLTV's public event calendar: ongoing events, featured events, and the month-grouped upcoming list. Each event has its numeric `id`, canonical `url`, `name`, `status` (`ongoing` or `upcoming`), `type` (for example `LAN`, `Intl. LAN`, `Online`), start/end dates in UTC when published, prize pool and location when the card shows them, and the top participating teams when listed. Use hltv-event with an id from this response for one event's overview.",
+        "operationId": "hltv-events",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/hltv.eventsResponseDoc"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the Counter-Strike event calendar",
+        "tags": [
+          "hltv"
+        ]
+      }
+    },
+    "/hltv/events-archive": {
+      "get": {
+        "description": "Returns one page of HLTV's played-event archive, 50 events per page, newest first. Each event has its numeric `id`, canonical `url`, `name`, `status` (`finished`), the month heading it sits under in `month`, `type` (for example `Major`, `Intl. LAN`, `Online`), start/end dates in UTC, `prize_pool`, `team_count`, the `location` country and the `place` text (\"City, Country\"). Filters, each verified against HLTV's own archive: `start_date` and `end_date` (YYYY-MM-DD, both required together); `event_type` (repeatable: MAJOR, INTLLAN, REGIONALLAN, LOCALLAN, ONLINE, OTHER); `valve_ranked` (RANKED or UNRANKED); `prize_min` and `prize_max` in USD (both required together); `team` and `player` (repeatable HLTV ids; an event must have the team or player attending, and `require_all_teams` / `require_all_players` make it need all of them); `game_type=CS16` for the Counter-Strike 1.6 archive (HLTV ignores the date window there). Pass `offset` to page: `next_offset` is the value for the following page and is absent on the last page, `total` is the full event count, and an offset past the end returns an empty `events` list. Use hltv-event with an id for one event's overview and hltv-events for the current calendar.",
+        "operationId": "hltv-events-archive",
+        "parameters": [
+          {
+            "description": "First day of the window (YYYY-MM-DD); send with end_date",
+            "in": "query",
+            "name": "start_date",
+            "type": "string",
+            "x-example": "2024-01-01"
+          },
+          {
+            "description": "Last day of the window (YYYY-MM-DD); send with start_date",
+            "in": "query",
+            "name": "end_date",
+            "type": "string",
+            "x-example": "2024-12-31"
+          },
+          {
+            "collectionFormat": "multi",
+            "description": "Event type; repeat for several (matches any)",
+            "in": "query",
+            "items": {
+              "enum": [
+                "MAJOR",
+                "INTLLAN",
+                "REGIONALLAN",
+                "LOCALLAN",
+                "ONLINE",
+                "OTHER"
+              ],
+              "type": "string"
+            },
+            "name": "event_type",
+            "type": "array"
+          },
+          {
+            "description": "Game: only CS16 (Counter-Strike 1.6 archive, ignores the date window) changes the list",
+            "enum": [
+              "CS16"
+            ],
+            "in": "query",
+            "name": "game_type",
+            "type": "string"
+          },
+          {
+            "description": "Only events with or without Valve ranking",
+            "enum": [
+              "RANKED",
+              "UNRANKED"
+            ],
+            "in": "query",
+            "name": "valve_ranked",
+            "type": "string"
+          },
+          {
+            "description": "Minimum prize pool in USD; send with prize_max",
+            "in": "query",
+            "name": "prize_min",
+            "type": "integer",
+            "x-example": 500000
+          },
+          {
+            "description": "Maximum prize pool in USD; send with prize_min",
+            "in": "query",
+            "name": "prize_max",
+            "type": "integer",
+            "x-example": 2000000
+          },
+          {
+            "collectionFormat": "multi",
+            "description": "HLTV team id the event must have attending; repeat for several (matches any)",
+            "in": "query",
+            "items": {
+              "type": "integer"
+            },
+            "name": "team",
+            "type": "array",
+            "x-example": 4608
+          },
+          {
+            "description": "With two or more team ids, require every team to attend",
+            "in": "query",
+            "name": "require_all_teams",
+            "type": "boolean"
+          },
+          {
+            "collectionFormat": "multi",
+            "description": "HLTV player id the event must have attending; repeat for several (matches any)",
+            "in": "query",
+            "items": {
+              "type": "integer"
+            },
+            "name": "player",
+            "type": "array",
+            "x-example": 11893
+          },
+          {
+            "description": "With two or more player ids, require every player to attend",
+            "in": "query",
+            "name": "require_all_players",
+            "type": "boolean"
+          },
+          {
+            "description": "Event offset; 0 is the newest page, 50 the next",
+            "in": "query",
+            "name": "offset",
+            "type": "integer",
+            "x-example": 0
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/hltv.eventsArchiveResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the archive of played Counter-Strike events",
+        "tags": [
+          "hltv"
+        ]
+      }
+    },
+    "/hltv/match": {
+      "get": {
+        "description": "Returns one HLTV match by numeric `id`: both teams with ids, logos and series score; `status` (`finished`, `live` or `upcoming`); scheduled `date` in UTC; `format` (`bo1`/`bo3`/`bo5`), LAN flag and stage from the veto summary; the event id/name/URL; the full map list with per-map `score`, `winner`, `picked_by`, regulation and overtime `halves`, and the per-map stats page id; the map `veto` in order (`picked`, `removed` or `left over`); both `lineups` with player ids, nicknames, real names and roles; the match-total scoreboard `stats`; and `map_stats` scoreboards for the captured maps. The trailing `slug` is cosmetic and optional; HLTV resolves the match by id.",
+        "operationId": "hltv-match",
+        "parameters": [
+          {
+            "description": "HLTV numeric match id",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "integer",
+            "x-example": 2399417
+          },
+          {
+            "description": "Cosmetic match slug; HLTV resolves the match by id",
+            "in": "query",
+            "name": "slug",
+            "type": "string",
+            "x-example": "furia-vs-betboom-thunderpick-world-championship-2026"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/hltv.matchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Counter-Strike match detail page",
+        "tags": [
+          "hltv"
+        ]
+      }
+    },
+    "/hltv/matches": {
+      "get": {
+        "description": "Returns HLTV's current live and upcoming Counter-Strike 2 matches, no input needed. Each match has its numeric `id`, canonical `url`, scheduled `starts_at` (UTC; omitted for matches already live), `status` (`live` or `upcoming`), `format` (`bo1`/`bo3`/`bo5`), `stage`, star rating `stars` (0-5), `region`, LAN flag, both teams with ids and logos, and the event id/name. Use this for the current schedule; use hltv-results for finished matches and hltv-events for tournament calendars. Pinned matches may omit `event.name` while still carrying `event.id`.",
+        "operationId": "hltv-matches",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/hltv.matchesResponseDoc"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get live and upcoming Counter-Strike 2 matches",
+        "tags": [
+          "hltv"
+        ]
+      }
+    },
+    "/hltv/news": {
+      "get": {
+        "description": "Returns HLTV's public news RSS feed, no input needed: the channel `title`, `link`, `language` and refresh hint `ttl_minutes`, and the latest `items` (HLTV publishes the ten newest). Each item has the numeric article `id` and `slug`, `title`, the short `description`, canonical `url`, the feed `guid` (`hltvnews{id}`), `published_at` in UTC and the lead `image_url`. The feed takes no paging or filter parameters (HLTV ignores them). Use hltv-news-article with an item `id` for the full article, byline, body, embedded match results and comments.",
+        "operationId": "hltv-news",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/hltv.newsFeedResponseDoc"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the latest Counter-Strike news from HLTV",
+        "tags": [
+          "hltv"
+        ]
+      }
+    },
+    "/hltv/news-article": {
+      "get": {
+        "description": "Returns one HLTV news article by numeric `id`: `title`, `summary`, `published_at` (UTC), lead `image_url`, the related `event`, the byline `authors` (id, name, profile URL), and the body as ordered `blocks` (`paragraph`, `heading`, `image`, `video`, `embed`, `columns`, `list`, `quote`, `other`), each with its classified `links` (team, player, event, match, news, hltv or external). `teams` and `players` list every team and player the body links to. `related_matches` holds the article's event-matches table (match id, start time, teams), and `match_results` the embedded result boxes with series and per-map scores, map-stats ids and both teams' scoreboards (K-D, swing, ADR, KAST, rating). `comments` is the server-rendered comment thread (author, country, favourite team or player, text, time, votes, reply parent) with `comment_thread_id` and `comment_count`. The trailing `slug` is cosmetic and optional; HLTV resolves the article by id. Use hltv-news or hltv-search to discover article ids.",
+        "operationId": "hltv-news-article",
+        "parameters": [
+          {
+            "description": "HLTV numeric news article id",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "integer",
+            "x-example": 45900
+          },
+          {
+            "description": "Cosmetic article slug; HLTV resolves the article by id",
+            "in": "query",
+            "name": "slug",
+            "type": "string",
+            "x-example": "furia-outlast-navi-for-beijing-playoffs"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/hltv.newsArticleResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get one HLTV news article",
+        "tags": [
+          "hltv"
+        ]
+      }
+    },
+    "/hltv/player": {
+      "get": {
+        "description": "Returns one player's public HLTV profile by numeric `id`: nickname, real name, country, age and date of birth when published, canonical URL, current team (id, name, logo) when the player is on a team, and the role-rating rows HLTV shows (Rating 3.0 plus Firepower, Entrying, Trading, Opening, Closing, Sniping and Utility scored out of 100). The trailing `slug` is cosmetic and optional; HLTV resolves the player by id.",
+        "operationId": "hltv-player",
+        "parameters": [
+          {
+            "description": "HLTV numeric player id",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "integer",
+            "x-example": 2023
+          },
+          {
+            "description": "Cosmetic player slug; HLTV resolves the player by id",
+            "in": "query",
+            "name": "slug",
+            "type": "string",
+            "x-example": "fallen"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/hltv.playerResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Counter-Strike player profile",
+        "tags": [
+          "hltv"
+        ]
+      }
+    },
+    "/hltv/rankings": {
+      "get": {
+        "description": "Returns one HLTV Counter-Strike world-ranking snapshot: the snapshot `date` and every ranked team in order, each with `rank`, team id/name/logo, HLTV `points`, the week-over-week `change` (`+1`, `-2`, `new`, or `-` for unchanged), and the five ranked players with their ids and profile URLs. Omit `date` for the current ranking; pass a snapshot date (`YYYY-MM-DD`, typically a Monday) to read an older ranking. A date with no published snapshot returns `404`.",
+        "operationId": "hltv-rankings",
+        "parameters": [
+          {
+            "description": "Ranking snapshot date (YYYY-MM-DD); omit for the current ranking",
+            "in": "query",
+            "name": "date",
+            "type": "string",
+            "x-example": "2026-10-12"
+          },
+          {
+            "description": "Country or region from the ranking page's own region selector",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "Denmark"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/hltv.rankingsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the HLTV world team ranking",
+        "tags": [
+          "hltv"
+        ]
+      }
+    },
+    "/hltv/results": {
+      "get": {
+        "description": "Returns one page of HLTV's finished-match archive, 100 results per page in reverse chronological order. Each result has the match `id`, canonical `url`, group `date` (YYYY-MM-DD), both teams with logos, `score` as [team1, team2], `winner` (1 or 2), event name, `format`, and star rating. Pass `offset` to page: `next_offset` in the response is the value for the following page and is absent on the last page; `total` is the archive's full result count. Offsets past the end return an empty `results` list rather than an error. `team` narrows the archive to one team's matches (with `opponent`, only the matches between the two teams); `player` narrows it to the matches one player played; `best_of` keeps best-of-1, 3 or 5 series; `playoff_match_type` keeps GRAND_FINAL, PLAYOFFS or PRE_PLAYOFF matches; `valve_ranked` keeps matches of Valve-ranked (RANKED) or unranked (UNRANKED) events; `map` narrows to matches in which that map was played and must be one of the slugs the response lists in `maps`; `stars` keeps matches rated at least that many stars (1-5). Each applied filter is echoed back in the response. The archive's date-window filters are not exposed.",
+        "operationId": "hltv-results",
+        "parameters": [
+          {
+            "description": "Result offset; 0 is the newest page, 100 is the next page",
+            "in": "query",
+            "name": "offset",
+            "type": "integer",
+            "x-example": 0
+          },
+          {
+            "description": "HLTV event id to limit results to one tournament",
+            "in": "query",
+            "name": "event",
+            "type": "integer",
+            "x-example": 8050
+          },
+          {
+            "description": "HLTV team id to limit results to one team",
+            "in": "query",
+            "name": "team",
+            "type": "integer",
+            "x-example": 8297
+          },
+          {
+            "description": "HLTV player id to limit results to matches that player played",
+            "in": "query",
+            "name": "player",
+            "type": "integer",
+            "x-example": 11893
+          },
+          {
+            "description": "HLTV team id; with team, only matches between the two teams (head to head)",
+            "in": "query",
+            "name": "opponent",
+            "type": "integer",
+            "x-example": 6665
+          },
+          {
+            "description": "Series length: only best-of-1, best-of-3 or best-of-5 matches",
+            "enum": [
+              1,
+              3,
+              5
+            ],
+            "in": "query",
+            "name": "best_of",
+            "type": "integer"
+          },
+          {
+            "description": "Playoff stage filter",
+            "enum": [
+              "GRAND_FINAL",
+              "PLAYOFFS",
+              "PRE_PLAYOFF"
+            ],
+            "in": "query",
+            "name": "playoff_match_type",
+            "type": "string"
+          },
+          {
+            "description": "Only matches of Valve-ranked or unranked events",
+            "enum": [
+              "RANKED",
+              "UNRANKED"
+            ],
+            "in": "query",
+            "name": "valve_ranked",
+            "type": "string"
+          },
+          {
+            "description": "Map slug to limit results to matches where it was played; see the response `maps` list",
+            "in": "query",
+            "name": "map",
+            "type": "string",
+            "x-example": "de_mirage"
+          },
+          {
+            "description": "Minimum star rating; one of 1, 2, 3, 4, 5",
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "in": "query",
+            "name": "stars",
+            "type": "integer",
+            "x-example": 3
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/hltv.resultsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get finished Counter-Strike 2 match results",
+        "tags": [
+          "hltv"
+        ]
+      }
+    },
+    "/hltv/search": {
+      "get": {
+        "description": "Runs HLTV's public site search and returns its result groups. Each group has a `name` (for example `Player`, `Team` or `Article`) and `items`; every item has a `type` (`player`, `team`, `article`, `event` or `match`), numeric `id`, `name`, canonical `url` and `slug`. Player items carry their `country`; team items carry a `logo_url`; article items carry the publication `date` and the `author` with the author profile `author_url`. The query is required (up to 100 characters) and is echoed as `query`. Use this to resolve a name to the ids that hltv-player, hltv-team, hltv-event and hltv-match accept.",
+        "operationId": "hltv-search",
+        "parameters": [
+          {
+            "description": "Search term, 1-100 characters",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "type": "string",
+            "x-example": "furia"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/hltv.searchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search HLTV for players, teams and articles",
+        "tags": [
+          "hltv"
+        ]
+      }
+    },
+    "/hltv/team": {
+      "get": {
+        "description": "Returns one team's public HLTV profile by numeric `id`: name, country, logo, canonical URL, the team's current HLTV and Valve ranking positions (with regional rank when shown), and the current five-player roster with player ids, nicknames, real names, profile URLs and in-game roles when HLTV publishes them. The trailing `slug` is cosmetic and optional; HLTV resolves the team by id. Use hltv-rankings to discover team ids.",
+        "operationId": "hltv-team",
+        "parameters": [
+          {
+            "description": "HLTV numeric team id",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "integer",
+            "x-example": 8297
+          },
+          {
+            "description": "Cosmetic team slug; HLTV resolves the team by id",
+            "in": "query",
+            "name": "slug",
+            "type": "string",
+            "x-example": "furia"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/hltv.teamResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Counter-Strike team profile",
+        "tags": [
+          "hltv"
+        ]
+      }
+    },
+    "/hltv/transfers": {
+      "get": {
+        "description": "Returns one page of HLTV's transfer feed, 50 rows per page. Each move carries the player (numeric `id`, `nickname`, profile `url`), the `from` and `to` teams (id, name, logo; `no_team` when HLTV shows \"No team\"), the roster `status` label the page shows for that side (for example COACH or BENCH), the move `date` in UTC, and the page's own `description` text (\"transfers from X to Y\", \"joins X\", \"parts ways with X\", \"is benched on X\"). Pass `page` to page the feed: `next_page` is the following page number and is absent on the last page.",
+        "operationId": "hltv-transfers",
+        "parameters": [
+          {
+            "description": "Feed page; 0 is the newest page",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 0
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/hltv.transfersResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the latest Counter-Strike player transfers",
+        "tags": [
+          "hltv"
+        ]
+      }
+    },
+    "/hltv/valve-ranking": {
+      "get": {
+        "description": "Returns one Valve (VRS) team-ranking snapshot: the snapshot `date`, the ranked `entries` in order (each with `rank`, the team's id/name/logo, Valve `points`, the row's `region` label and the five ranked players with ids and profile URLs), and `regions` - the region-selector values HLTV publishes for this snapshot. Omit `date` for the current snapshot; pass a snapshot date (`YYYY-MM-DD`) to read an older one. Pass `region` (`Europe`, `Americas` or `Asia`, as listed in `regions`) to read that regional ranking; a region request reads the base snapshot first to validate the value, so it costs two upstream fetches. An unknown date or region value returns `400`; a date with no published snapshot returns `404`.",
+        "operationId": "hltv-valve-ranking",
+        "parameters": [
+          {
+            "description": "Ranking snapshot date (YYYY-MM-DD); omit for the current snapshot",
+            "in": "query",
+            "name": "date",
+            "type": "string",
+            "x-example": "2026-10-31"
+          },
+          {
+            "description": "Region from the page's own selector: Europe, Americas or Asia",
+            "in": "query",
+            "name": "region",
+            "type": "string",
+            "x-example": "Europe"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/hltv.valveRankingsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the Valve Counter-Strike team ranking",
+        "tags": [
+          "hltv"
+        ]
+      }
+    },
+    "/hltv/valve-ranking-details": {
+      "get": {
+        "description": "Returns the VRS point breakdown HLTV publishes for a lineup: the team card (`date`, team name and logo, `position`, `points`, the row's `region` label, and the five-player `lineup`), the five point `categories` (LAN wins, opponent network, bounty offered, bounty collected, head to head - each with its `points`), and the five breakdown `tables` behind those points, each with its `id`, `title`, column `headers` and cell `rows`. Supply exactly one of `team_id` (the lineup is resolved from the ranking snapshot for that date, which costs a second fetch) or `lineup` (five comma-separated HLTV player ids, one fetch). Omit `date` for the current snapshot. An unknown date or team id returns `400`.",
+        "operationId": "hltv-valve-ranking-details",
+        "parameters": [
+          {
+            "description": "Ranking snapshot date (YYYY-MM-DD); omit for the current snapshot",
+            "in": "query",
+            "name": "date",
+            "type": "string",
+            "x-example": "2026-11-10"
+          },
+          {
+            "description": "HLTV team id; its five-player lineup is resolved from the ranking snapshot",
+            "in": "query",
+            "name": "team_id",
+            "type": "integer",
+            "x-example": 4494
+          },
+          {
+            "description": "Five comma-separated HLTV player ids (mutually exclusive with team_id)",
+            "in": "query",
+            "name": "lineup",
+            "type": "string",
+            "x-example": "18072,18221,20312,22279,24457"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/hltv.valveRankingDetailsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get one team's Valve ranking (VRS) point breakdown",
+        "tags": [
+          "hltv"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "hltv"
+    }
+  ]
+}
