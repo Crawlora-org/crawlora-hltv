@@ -30,7 +30,7 @@ import { HLTVClient } from "@crawlora-org/hltv";
 const apiKey = process.env.CRAWLORA_API_KEY;
 if (!apiKey) throw new Error("Set CRAWLORA_API_KEY before running this example.");
 const client = new HLTVClient({ apiKey });
-const result1 = await client.matches({});
+const result1 = await client.news({});
 console.log(result1);
 const result2 = await client.search({ query: "Natus Vincere" });
 console.log(result2);

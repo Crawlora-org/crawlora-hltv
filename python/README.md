@@ -35,7 +35,7 @@ if not api_key:
     raise RuntimeError("Set CRAWLORA_API_KEY before running this example.")
 
 with HLTVClient(api_key=api_key) as client:
-    result_1 = client.matches()
+    result_1 = client.news()
     print(result_1)
     result_2 = client.search(query='Natus Vincere')
     print(result_2)
@@ -61,7 +61,7 @@ async def main():
     if not api_key:
         raise RuntimeError("Set CRAWLORA_API_KEY before running this example.")
     async with AsyncClient(api_key=api_key) as client:
-        result_1 = await client.matches()
+        result_1 = await client.news()
         print(result_1)
 
 asyncio.run(main())
