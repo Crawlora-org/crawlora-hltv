@@ -1,0 +1,933 @@
+{
+  "platform": "hltv",
+  "operationCount": 16,
+  "operationIds": [
+    "hltv-coach",
+    "hltv-event",
+    "hltv-events",
+    "hltv-events-archive",
+    "hltv-match",
+    "hltv-matches",
+    "hltv-news",
+    "hltv-news-article",
+    "hltv-player",
+    "hltv-rankings",
+    "hltv-results",
+    "hltv-search",
+    "hltv-team",
+    "hltv-transfers",
+    "hltv-valve-ranking",
+    "hltv-valve-ranking-details"
+  ],
+  "methods": {
+    "coach": "hltv-coach",
+    "event": "hltv-event",
+    "events": "hltv-events",
+    "events_archive": "hltv-events-archive",
+    "match": "hltv-match",
+    "matches": "hltv-matches",
+    "news": "hltv-news",
+    "news_article": "hltv-news-article",
+    "player": "hltv-player",
+    "rankings": "hltv-rankings",
+    "results": "hltv-results",
+    "search": "hltv-search",
+    "team": "hltv-team",
+    "transfers": "hltv-transfers",
+    "valve_ranking": "hltv-valve-ranking",
+    "valve_ranking_details": "hltv-valve-ranking-details"
+  },
+  "operations": {
+    "hltv-coach": {
+      "id": "hltv-coach",
+      "method": "GET",
+      "path": "/hltv/coach",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "slug",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "HLTV numeric coach id",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "integer",
+          "x-example": 2154
+        },
+        {
+          "description": "Cosmetic coach slug; HLTV resolves the coach by id",
+          "in": "query",
+          "name": "slug",
+          "type": "string",
+          "x-example": "hally"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "hltv-event": {
+      "id": "hltv-event",
+      "method": "GET",
+      "path": "/hltv/event",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "slug",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "HLTV numeric event id",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "integer",
+          "x-example": 8050
+        },
+        {
+          "description": "Cosmetic event slug; HLTV resolves the event by id",
+          "in": "query",
+          "name": "slug",
+          "type": "string",
+          "x-example": "pgl-masters-bucharest-2026"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "hltv-events": {
+      "id": "hltv-events",
+      "method": "GET",
+      "path": "/hltv/events",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "hltv-events-archive": {
+      "id": "hltv-events-archive",
+      "method": "GET",
+      "path": "/hltv/events-archive",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "start_date",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "end_date",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "event_type",
+          "in": "query",
+          "collectionFormat": "multi",
+          "type": "array",
+          "enum": [
+            "MAJOR",
+            "INTLLAN",
+            "REGIONALLAN",
+            "LOCALLAN",
+            "ONLINE",
+            "OTHER"
+          ]
+        },
+        {
+          "name": "game_type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "CS16"
+          ]
+        },
+        {
+          "name": "valve_ranked",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "RANKED",
+            "UNRANKED"
+          ]
+        },
+        {
+          "name": "prize_min",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "prize_max",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "team",
+          "in": "query",
+          "collectionFormat": "multi",
+          "type": "array"
+        },
+        {
+          "name": "require_all_teams",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "player",
+          "in": "query",
+          "collectionFormat": "multi",
+          "type": "array"
+        },
+        {
+          "name": "require_all_players",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "First day of the window (YYYY-MM-DD); send with end_date",
+          "in": "query",
+          "name": "start_date",
+          "type": "string",
+          "x-example": "2024-01-01"
+        },
+        {
+          "description": "Last day of the window (YYYY-MM-DD); send with start_date",
+          "in": "query",
+          "name": "end_date",
+          "type": "string",
+          "x-example": "2024-12-31"
+        },
+        {
+          "collectionFormat": "multi",
+          "description": "Event type; repeat for several (matches any)",
+          "in": "query",
+          "items": {
+            "enum": [
+              "MAJOR",
+              "INTLLAN",
+              "REGIONALLAN",
+              "LOCALLAN",
+              "ONLINE",
+              "OTHER"
+            ],
+            "type": "string"
+          },
+          "name": "event_type",
+          "type": "array"
+        },
+        {
+          "description": "Game: only CS16 (Counter-Strike 1.6 archive, ignores the date window) changes the list",
+          "enum": [
+            "CS16"
+          ],
+          "in": "query",
+          "name": "game_type",
+          "type": "string"
+        },
+        {
+          "description": "Only events with or without Valve ranking",
+          "enum": [
+            "RANKED",
+            "UNRANKED"
+          ],
+          "in": "query",
+          "name": "valve_ranked",
+          "type": "string"
+        },
+        {
+          "description": "Minimum prize pool in USD; send with prize_max",
+          "in": "query",
+          "name": "prize_min",
+          "type": "integer",
+          "x-example": 500000
+        },
+        {
+          "description": "Maximum prize pool in USD; send with prize_min",
+          "in": "query",
+          "name": "prize_max",
+          "type": "integer",
+          "x-example": 2000000
+        },
+        {
+          "collectionFormat": "multi",
+          "description": "HLTV team id the event must have attending; repeat for several (matches any)",
+          "in": "query",
+          "items": {
+            "type": "integer"
+          },
+          "name": "team",
+          "type": "array",
+          "x-example": 4608
+        },
+        {
+          "description": "With two or more team ids, require every team to attend",
+          "in": "query",
+          "name": "require_all_teams",
+          "type": "boolean"
+        },
+        {
+          "collectionFormat": "multi",
+          "description": "HLTV player id the event must have attending; repeat for several (matches any)",
+          "in": "query",
+          "items": {
+            "type": "integer"
+          },
+          "name": "player",
+          "type": "array",
+          "x-example": 11893
+        },
+        {
+          "description": "With two or more player ids, require every player to attend",
+          "in": "query",
+          "name": "require_all_players",
+          "type": "boolean"
+        },
+        {
+          "description": "Event offset; 0 is the newest page, 50 the next",
+          "in": "query",
+          "name": "offset",
+          "type": "integer",
+          "x-example": 0
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "hltv-match": {
+      "id": "hltv-match",
+      "method": "GET",
+      "path": "/hltv/match",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "slug",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "HLTV numeric match id",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "integer",
+          "x-example": 2399417
+        },
+        {
+          "description": "Cosmetic match slug; HLTV resolves the match by id",
+          "in": "query",
+          "name": "slug",
+          "type": "string",
+          "x-example": "furia-vs-betboom-thunderpick-world-championship-2026"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "hltv-matches": {
+      "id": "hltv-matches",
+      "method": "GET",
+      "path": "/hltv/matches",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "hltv-news": {
+      "id": "hltv-news",
+      "method": "GET",
+      "path": "/hltv/news",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "hltv-news-article": {
+      "id": "hltv-news-article",
+      "method": "GET",
+      "path": "/hltv/news-article",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "slug",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "HLTV numeric news article id",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "integer",
+          "x-example": 45900
+        },
+        {
+          "description": "Cosmetic article slug; HLTV resolves the article by id",
+          "in": "query",
+          "name": "slug",
+          "type": "string",
+          "x-example": "furia-outlast-navi-for-beijing-playoffs"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "hltv-player": {
+      "id": "hltv-player",
+      "method": "GET",
+      "path": "/hltv/player",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "slug",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "HLTV numeric player id",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "integer",
+          "x-example": 2023
+        },
+        {
+          "description": "Cosmetic player slug; HLTV resolves the player by id",
+          "in": "query",
+          "name": "slug",
+          "type": "string",
+          "x-example": "fallen"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "hltv-rankings": {
+      "id": "hltv-rankings",
+      "method": "GET",
+      "path": "/hltv/rankings",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "date",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Ranking snapshot date (YYYY-MM-DD); omit for the current ranking",
+          "in": "query",
+          "name": "date",
+          "type": "string",
+          "x-example": "2026-10-12"
+        },
+        {
+          "description": "Country or region from the ranking page's own region selector",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "Denmark"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "hltv-results": {
+      "id": "hltv-results",
+      "method": "GET",
+      "path": "/hltv/results",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "offset",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "event",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "team",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "player",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "opponent",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "best_of",
+          "in": "query",
+          "type": "integer",
+          "enum": [
+            "1",
+            "3",
+            "5"
+          ]
+        },
+        {
+          "name": "playoff_match_type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "GRAND_FINAL",
+            "PLAYOFFS",
+            "PRE_PLAYOFF"
+          ]
+        },
+        {
+          "name": "valve_ranked",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "RANKED",
+            "UNRANKED"
+          ]
+        },
+        {
+          "name": "map",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "stars",
+          "in": "query",
+          "type": "integer",
+          "enum": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Result offset; 0 is the newest page, 100 is the next page",
+          "in": "query",
+          "name": "offset",
+          "type": "integer",
+          "x-example": 0
+        },
+        {
+          "description": "HLTV event id to limit results to one tournament",
+          "in": "query",
+          "name": "event",
+          "type": "integer",
+          "x-example": 8050
+        },
+        {
+          "description": "HLTV team id to limit results to one team",
+          "in": "query",
+          "name": "team",
+          "type": "integer",
+          "x-example": 8297
+        },
+        {
+          "description": "HLTV player id to limit results to matches that player played",
+          "in": "query",
+          "name": "player",
+          "type": "integer",
+          "x-example": 11893
+        },
+        {
+          "description": "HLTV team id; with team, only matches between the two teams (head to head)",
+          "in": "query",
+          "name": "opponent",
+          "type": "integer",
+          "x-example": 6665
+        },
+        {
+          "description": "Series length: only best-of-1, best-of-3 or best-of-5 matches",
+          "enum": [
+            1,
+            3,
+            5
+          ],
+          "in": "query",
+          "name": "best_of",
+          "type": "integer"
+        },
+        {
+          "description": "Playoff stage filter",
+          "enum": [
+            "GRAND_FINAL",
+            "PLAYOFFS",
+            "PRE_PLAYOFF"
+          ],
+          "in": "query",
+          "name": "playoff_match_type",
+          "type": "string"
+        },
+        {
+          "description": "Only matches of Valve-ranked or unranked events",
+          "enum": [
+            "RANKED",
+            "UNRANKED"
+          ],
+          "in": "query",
+          "name": "valve_ranked",
+          "type": "string"
+        },
+        {
+          "description": "Map slug to limit results to matches where it was played; see the response `maps` list",
+          "in": "query",
+          "name": "map",
+          "type": "string",
+          "x-example": "de_mirage"
+        },
+        {
+          "description": "Minimum star rating; one of 1, 2, 3, 4, 5",
+          "enum": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "in": "query",
+          "name": "stars",
+          "type": "integer",
+          "x-example": 3
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "hltv-search": {
+      "id": "hltv-search",
+      "method": "GET",
+      "path": "/hltv/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Search term, 1-100 characters",
+          "in": "query",
+          "name": "query",
+          "required": true,
+          "type": "string",
+          "x-example": "furia"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "hltv-team": {
+      "id": "hltv-team",
+      "method": "GET",
+      "path": "/hltv/team",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "slug",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "HLTV numeric team id",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "integer",
+          "x-example": 8297
+        },
+        {
+          "description": "Cosmetic team slug; HLTV resolves the team by id",
+          "in": "query",
+          "name": "slug",
+          "type": "string",
+          "x-example": "furia"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "hltv-transfers": {
+      "id": "hltv-transfers",
+      "method": "GET",
+      "path": "/hltv/transfers",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Feed page; 0 is the newest page",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 0
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "hltv-valve-ranking": {
+      "id": "hltv-valve-ranking",
+      "method": "GET",
+      "path": "/hltv/valve-ranking",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "date",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "region",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Ranking snapshot date (YYYY-MM-DD); omit for the current snapshot",
+          "in": "query",
+          "name": "date",
+          "type": "string",
+          "x-example": "2026-10-31"
+        },
+        {
+          "description": "Region from the page's own selector: Europe, Americas or Asia",
+          "in": "query",
+          "name": "region",
+          "type": "string",
+          "x-example": "Europe"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "hltv-valve-ranking-details": {
+      "id": "hltv-valve-ranking-details",
+      "method": "GET",
+      "path": "/hltv/valve-ranking-details",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "date",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "team_id",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "lineup",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Ranking snapshot date (YYYY-MM-DD); omit for the current snapshot",
+          "in": "query",
+          "name": "date",
+          "type": "string",
+          "x-example": "2026-11-10"
+        },
+        {
+          "description": "HLTV team id; its five-player lineup is resolved from the ranking snapshot",
+          "in": "query",
+          "name": "team_id",
+          "type": "integer",
+          "x-example": 4494
+        },
+        {
+          "description": "Five comma-separated HLTV player ids (mutually exclusive with team_id)",
+          "in": "query",
+          "name": "lineup",
+          "type": "string",
+          "x-example": "18072,18221,20312,22279,24457"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}
