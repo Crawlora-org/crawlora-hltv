@@ -14,7 +14,7 @@ The checked-in examples discover current entities or feeds before making the rel
 - [Python](../examples/python.py)
 - [Rust](../rust/examples/quick_start.rs)
 
-
+Availability varies by endpoint. Crawlora may return HTTP 503 when an HLTV resource is temporarily unavailable. Use the news example to verify your setup and retry a 503 later.
 
 ## Complete operation reference
 

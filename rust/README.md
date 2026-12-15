@@ -41,7 +41,7 @@ export CRAWLORA_API_KEY="your-crawlora-api-key"
 ## Quick start
 
 ```rust,no_run
-use crawlora_hltv::{Client, HltvMatchesParams, ModelHltvMatchesResponseDoc};
+use crawlora_hltv::{Client, HltvNewsParams, ModelHltvNewsFeedResponseDoc};
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -49,9 +49,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let client = Client::new(api_key)?;
     let response = client
         .hltv
-        .matches(Default::default())
+        .news(Default::default())
         .await?;
-    let data: ModelHltvMatchesResponseDoc = response.into_json()?;
+    let data: ModelHltvNewsFeedResponseDoc = response.into_json()?;
     println!("{data:#?}");
     Ok(())
 }
