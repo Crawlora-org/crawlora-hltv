@@ -7,7 +7,7 @@ from .async_client import AsyncCrawloraClient
 class HLTVClient(CrawloraClient):
     """Synchronous HLTV API client."""
     def __init__(self, *args: Any, **kwargs: Any) -> None:
-        kwargs.setdefault('user_agent', 'crawlora-hltv-python/0.1.0')
+        kwargs.setdefault('user_agent', 'crawlora-hltv-python/0.2.0')
         super().__init__(*args, **kwargs)
 
     def coach(self, **params: Any) -> Any:
@@ -109,7 +109,7 @@ class HLTVClient(CrawloraClient):
 class AsyncHLTVClient(AsyncCrawloraClient):
     """Asynchronous HLTV API client."""
     def __init__(self, *args: Any, **kwargs: Any) -> None:
-        kwargs.setdefault('user_agent', 'crawlora-hltv-python/0.1.0')
+        kwargs.setdefault('user_agent', 'crawlora-hltv-python/0.2.0')
         super().__init__(*args, **kwargs)
 
     async def coach(self, **params: Any) -> Any:

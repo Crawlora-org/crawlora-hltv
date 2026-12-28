@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "crawlora-hltv"
-version = "0.1.0"
+version = "0.2.0"
 description = "Python client for Crawlora's hosted HLTV API. Access Counter-Strike fixtures, results, events, rankings, teams, players, coaches, transfers, and news."
 readme = "README.md"
 keywords = ["crawlora", "api-client", "sdk", "web-scraping", "scraping-api", "hltv", "hltv-api", "hltv-scraper", "hltv-data", "hltv-counter-strike-fixtures", "hltv-results", "hltv-events", "hltv-rankings", "hltv-teams", "hltv-players", "hltv-coaches", "hltv-transfers", "hltv-news"]

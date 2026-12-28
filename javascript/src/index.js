@@ -9,7 +9,7 @@ import {
 
 export class HLTVClient extends CrawloraClient {
   constructor(options = {}) {
-    super({ ...options, userAgent: options.userAgent ?? "crawlora-hltv-js/0.1.0" });
+    super({ ...options, userAgent: options.userAgent ?? "crawlora-hltv-js/0.2.0" });
     this["coach"] = (...args) => this.request("hltv-coach", ...args);
     this["event"] = (...args) => this.request("hltv-event", ...args);
     this["events"] = (...args) => this.request("hltv-events", ...args);
@@ -38,5 +38,5 @@ export {
   CrawloraServerError
 };
 export { groups, operations, operationCount, OperationIds } from "./operations.js";
-export const VERSION = "0.1.0";
+export const VERSION = "0.2.0";
 export default HLTVClient;

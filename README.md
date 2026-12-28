@@ -10,7 +10,7 @@ Official Crawlora client packages for the hosted HLTV API. Access 16 API endpoin
 - Python: [`crawlora-hltv`](python/README.md)
 - Go: [`github.com/Crawlora-org/crawlora-hltv`](go.mod)
 - Ruby: [`crawlora-hltv`](ruby/README.md)
-- Java: [`net.crawlora:crawlora-hltv:0.1.0`](java/README.md)
+- Java: [`net.crawlora:crawlora-hltv:0.2.0`](java/README.md)
 - PHP: [`crawlora/hltv`](php/README.md)
 - Rust: [`crawlora-hltv`](rust/README.md)
 

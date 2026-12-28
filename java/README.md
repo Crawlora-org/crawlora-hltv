@@ -10,7 +10,7 @@ The official Java client for Crawlora's hosted HLTV API. It exposes 16 endpoints
 <dependency>
   <groupId>net.crawlora</groupId>
   <artifactId>crawlora-hltv</artifactId>
-  <version>0.1.0</version>
+  <version>0.2.0</version>
 </dependency>
 ```
 

@@ -26,7 +26,7 @@ final class Client
     private ?\Closure $transport;
 
     public const PLATFORM = 'hltv';
-    public const VERSION = '0.1.0';
+    public const VERSION = '0.2.0';
     public const OPERATION_COUNT = 16;
     public const OPERATION_IDS = ["hltv-coach", "hltv-event", "hltv-events", "hltv-events-archive", "hltv-match", "hltv-matches", "hltv-news", "hltv-news-article", "hltv-player", "hltv-rankings", "hltv-results", "hltv-search", "hltv-team", "hltv-transfers", "hltv-valve-ranking", "hltv-valve-ranking-details"];
 
@@ -57,7 +57,7 @@ JSON, true, 512, JSON_THROW_ON_ERROR);
         $url = $this->buildUrl($operation, $params);
         $headers = [
             'x-api-key: ' . $this->apiKey,
-            'User-Agent: crawlora-hltv-php/0.1.0',
+            'User-Agent: crawlora-hltv-php/0.2.0',
             'Accept: ' . (in_array('text/plain', $operation['produces'], true) ? 'application/json, text/plain' : 'application/json'),
         ];
         if ($payload !== null) {
